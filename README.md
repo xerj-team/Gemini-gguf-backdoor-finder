@@ -59,6 +59,8 @@ A GGUF file is more than weights. It carries a Jinja chat template that runs on 
 
 This repo was put together in late December 2026, after Google [disclosed](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) that an attacker copied code from two Gemini 4 models, and claims of leaked Gemini weights on torrent sites, in GGUF form, started to spread. As far as public reporting goes on 29 December 2026, none of those files has been verified, and Google's statement does not say that weights were taken. Files like that are an obvious place to hide malware.
 
+The readme that ships inside these torrents contains mistakes. Do not treat it as documentation from Google, and do not run anything it tells you to run.
+
 Nothing here is a reason to download leaked weights. The scanner works on any GGUF, and it is most useful on files from torrents, mirrors and re-uploads, where nobody vouches for the contents.
 
 ## What it checks
