@@ -9,6 +9,28 @@
 
 > A clean scan does not make a file safe. This tool catches what is visible in the file. It cannot see behaviour trained into the weights, and it cannot fix bugs in the program that loads the model. Read [Limits](#limits) before you rely on it.
 
+## Gemini weight torrents are a risk
+
+> [!WARNING]
+> Treat every torrent or re-upload advertised as leaked Gemini weights as a hostile file. Nobody has verified them, and a file that many people want and nobody can check is ideal bait for malware.
+
+What is known as of 29 December 2026:
+
+- Google [disclosed](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) that an attacker copied code from two Gemini 4 models. Its statement [does not say](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach) that weights were taken.
+- Claims of leaked Gemini weights on torrent sites, in GGUF form, spread right after. As far as public reporting goes, the evidence is screenshots and not one of those files has been verified.
+
+The readme that ships inside these torrents contains mistakes. Do not treat it as documentation from Google, and do not run anything it tells you to run.
+
+What can be wrong with such a file:
+
+- a chat template that injects hidden instructions, or runs code in your loader
+- a header built to crash or exploit the program that parses it
+- a payload appended after the weights, or a file that is not a GGUF at all
+- an installer, "loader" or script shipped next to the weights
+- weights that are not what the name says, with behaviour trained in that no file scan can see
+
+Nothing here is a reason to download leaked weights. If you handle one anyway, scan it before the first load, keep it in a VM or container with no network, and remember that a clean scan is not proof of safety. The scanner itself works on any GGUF, and it is most useful on files from torrents, mirrors and re-uploads, where nobody vouches for the contents.
+
 ## Quick start
 
 ```
@@ -54,14 +76,6 @@ A GGUF file is more than weights. It carries a Jinja chat template that runs on 
 - **Code execution.** Loaders that render the template with plain Jinja2 can be made to run code. That was [CVE-2024-34359](https://nvd.nist.gov/vuln/detail/CVE-2024-34359) in llama-cpp-python 0.2.30 to 0.2.71.
 - **Parser bait.** Header counts, string lengths and tensor shapes that do not fit the file are how memory bugs in model loaders get triggered.
 - **Hidden cargo.** Loaders generally ignore bytes after the last tensor, so a GGUF can also be a valid zip archive or carry an executable.
-
-### About the name
-
-This repo was put together in late December 2026, after Google [disclosed](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) that an attacker copied code from two Gemini 4 models, and claims of leaked Gemini weights on torrent sites, in GGUF form, started to spread. As far as public reporting goes on 29 December 2026, none of those files has been verified, and Google's statement does not say that weights were taken. Files like that are an obvious place to hide malware.
-
-The readme that ships inside these torrents contains mistakes. Do not treat it as documentation from Google, and do not run anything it tells you to run.
-
-Nothing here is a reason to download leaked weights. The scanner works on any GGUF, and it is most useful on files from torrents, mirrors and re-uploads, where nobody vouches for the contents.
 
 ## What it checks
 
